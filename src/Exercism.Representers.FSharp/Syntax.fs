@@ -13,7 +13,7 @@ open Fantomas.FCS.Parse
 type RemoveComments() =
     inherit SyntaxVisitor()
 
-    override this.VisitParsedImplFileInputTrivia(trivia: ParsedImplFileInputTrivia) =
+    override this.VisitParsedInputTrivia(trivia: ParsedInputTrivia) =
         { trivia with CodeComments = [] }
         
     override this.VisitPreXmlDoc(_: PreXmlDoc) = PreXmlDoc.Empty
